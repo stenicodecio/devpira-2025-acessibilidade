@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<!-- ACESSIBILIDADE: lang="pt-BR" - Define o idioma da página para leitores de tela 
+     pronunciarem corretamente o conteúdo e para ferramentas de tradução funcionarem adequadamente.
+     WCAG 3.1.1 (Nível A) -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- ACESSIBILIDADE: viewport com user-scalable não desabilitado permite zoom para usuários com baixa visão -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ACESSIBILIDADE: Título descritivo e único identifica claramente o propósito da página.
+         WCAG 2.4.2 (Nível A) - Evitar títulos genéricos como "Evento" -->
+    <title>Convenção dos Sapos 2025 - Desenvolvedores</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <!-- Header -->
+    <!-- ACESSIBILIDADE: Uso de <header> semântico em vez de <div> permite que leitores de tela
+         identifiquem a região do cabeçalho automaticamente. WCAG 1.3.1 (Nível A) -->
+    <header class="header">
+        <!-- ACESSIBILIDADE: <nav> define região de navegação, permitindo que usuários de
+             tecnologias assistivas pulem diretamente para o menu. WCAG 1.3.1 -->
+        <nav class="header__nav container">
+            <div class="header__logo">
+                <span class="header__logo-icon">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        <circle cx="8" cy="9" r="2"/>
+                        <circle cx="16" cy="9" r="2"/>
+                        <ellipse cx="12" cy="14" rx="4" ry="2"/>
+                    </svg>
+                </span>
+                <span class="header__logo-text">Convenção dos Sapos</span>
+            </div>
+            <!-- ACESSIBILIDADE: Uso de <button> em vez de <div> com onclick:
+                 - É focável via teclado por padrão
+                 - Ativável com Enter e Espaço
+                 - aria-label fornece texto alternativo para o ícone
+                 WCAG 2.1.1 (Nível A) - Operabilidade por teclado -->
+            <button class="header__menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                <i data-feather="menu"></i>
+            </button>
+            <!-- ACESSIBILIDADE: Uso de <ul>/<li> estrutura semanticamente a lista de navegação.
+                 Links <a> com href são focáveis e ativáveis por teclado, ao contrário de <span onclick>.
+                 Textos descritivos como "Sobre" em vez de "Clique aqui" ajudam na compreensão.
+                 WCAG 2.4.4 (Nível A) - Propósito do link (em contexto) -->
+            <ul class="header__menu" id="menu">
+                <li class="header__menu-item"><a href="#sobre" class="header__menu-link">Sobre</a></li>
+                <li class="header__menu-item"><a href="#palestrantes" class="header__menu-link">Palestrantes</a></li>
+                <li class="header__menu-item"><a href="#programacao" class="header__menu-link">Contato</a></li>
+                <li class="header__menu-item"><a href="#local" class="header__menu-link">Local</a></li>
+                <li class="header__menu-item"><a href="#inscricao" class="header__menu-link header__menu-link--cta">Inscreva-se</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <!-- ACESSIBILIDADE: <main> identifica o conteúdo principal da página, permitindo que
+         usuários de leitores de tela pulem diretamente para cá. O id permite skip links.
+         WCAG 2.4.1 (Nível A) - Ignorar blocos -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <!-- ACESSIBILIDADE: <section> define uma seção temática. Usar elementos semânticos
+             em vez de <div> genéricos melhora a navegação por landmarks. -->
+        <section class="hero">
+        <div class="hero__content container">
+            <span class="hero__badge">
+                <i data-feather="zap"></i>
+                Evento para Devs
+            </span>
+            <!-- ACESSIBILIDADE: <h1> define a hierarquia de títulos da página.
+                 Usar tags de heading (h1-h6) em vez de <div style="font-size: 40px">
+                 permite navegação por títulos nos leitores de tela.
+                 WCAG 1.3.1 (Nível A) - Informações e relações -->
+            <h1 class="hero__title">Convenção dos Sapos 2025</h1>
+            <p class="hero__subtitle">O maior encontro de desenvolvedores do ano. Venha saltar para o próximo nível!</p>
+            <div class="hero__info">
+                <div class="hero__info-item">
+                    <i data-feather="calendar"></i>
+                    <span>06 de Dezembro de 2025</span>
+                </div>
+                <div class="hero__info-item">
+                    <i data-feather="map-pin"></i>
+                    <span>São Paulo, SP</span>
+                </div>
+            </div>
+            <!-- ACESSIBILIDADE: Link <a> com texto descritivo "Garanta sua vaga" em vez de
+                 "Clique aqui". Links são naturalmente focáveis e ativáveis por teclado.
+                 WCAG 2.4.4 (Nível A) -->
+            <a href="#inscricao" class="hero__cta">
+                <i data-feather="zap"></i>
+                Garanta sua vaga
+            </a>
+        </div>
+        <div class="hero__decoration">
+            <div class="hero__bubble hero__bubble--1"></div>
+            <div class="hero__bubble hero__bubble--2"></div>
+            <div class="hero__bubble hero__bubble--3"></div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <!-- ACESSIBILIDADE: Hierarquia de headings (h2 dentro de section após h1)
+                 permite navegação estruturada. IDs nas sections permitem navegação por âncoras.
+                 WCAG 2.4.6 (Nível AA) - Cabeçalhos e rótulos -->
+            <h2 class="section-title">
+                <span class="section-title__icon"><i data-feather="info"></i></span>
+                Sobre o Evento
+            </h2>
+            <div class="sobre__grid">
+                <div class="sobre__card">
+                    <div class="sobre__card-icon">
+                        <i data-feather="users"></i>
+                    </div>
+                    <!-- ACESSIBILIDADE: <h3> mantém a hierarquia correta (h1 > h2 > h3).
+                         Não pular níveis de heading. WCAG 1.3.1 -->
+                    <h3 class="sobre__card-title">Networking</h3>
+                    <p class="sobre__card-text">Conecte-se com centenas de desenvolvedores de todo o Brasil e amplie sua rede de contatos.</p>
+                </div>
+                <div class="sobre__card">
+                    <div class="sobre__card-icon">
+                        <i data-feather="book-open"></i>
+                    </div>
+                    <h3 class="sobre__card-title">Aprendizado</h3>
+                    <p class="sobre__card-text">Palestras e workshops com os melhores profissionais do mercado de tecnologia.</p>
+                </div>
+                <div class="sobre__card">
+                    <div class="sobre__card-icon">
+                        <i data-feather="code"></i>
+                    </div>
+                    <h3 class="sobre__card-title">Hackathon</h3>
+                    <p class="sobre__card-text">Participe do nosso hackathon e mostre suas habilidades com prêmios incríveis.</p>
+                </div>
+                <div class="sobre__card">
+                    <div class="sobre__card-icon">
+                        <i data-feather="coffee"></i>
+                    </div>
+                    <h3 class="sobre__card-title">Coffee Break</h3>
+                    <p class="sobre__card-text">Momentos de descontração com café e snacks durante todo o evento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Palestrantes Section -->
+    <section class="palestrantes" id="palestrantes">
+        <div class="container">
+            <h2 class="section-title section-title--light">
+                <span class="section-title__icon"><i data-feather="mic"></i></span>
+                Palestrantes
+            </h2>
+            <div class="palestrantes__grid">
+                <div class="palestrantes__card">
+                    <div class="palestrantes__avatar">
+                        <!-- ACESSIBILIDADE: Atributo alt descritivo na imagem identifica o conteúdo
+                             para usuários de leitores de tela. Imagens sem alt são inacessíveis.
+                             WCAG 1.1.1 (Nível A) - Conteúdo não textual -->
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=frog&backgroundColor=transparent" alt="FotoSapo Cururu" class="palestrantes__avatar-img">
+                    </div>
+                    <h3 class="palestrantes__name">Sapo Cururu</h3>
+                    <p class="palestrantes__role">Senior Dev @ BigTech</p>
+                    <p class="palestrantes__topic">"Clean Code na Lagoa"</p>
+                    <!-- ACESSIBILIDADE: Links externos com:
+                         - href real em vez de onclick="window.open()"
+                         - target="_blank" com rel="noopener noreferrer" para segurança
+                         - aria-label descritivo para links que contêm apenas ícones
+                         WCAG 2.4.4 (Nível A) -->
+                    <div class="palestrantes__social">
+                        <a href="https://twitter.com/sapocururu" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter de Sapo Cururu"><i data-feather="twitter"></i></a>
+                        <a href="https://github.com/sapocururu" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Sapo Cururu"><i data-feather="github"></i></a>
+                        <a href="https://linkedin.com/in/sapocururu" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Sapo Cururu"><i data-feather="linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="palestrantes__card">
+                    <div class="palestrantes__avatar">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=turtle&backgroundColor=transparent" alt="Ilustração de Dona Tartaruga" class="palestrantes__avatar-img">
+                    </div>
+                    <h3 class="palestrantes__name">Dona Tartaruga</h3>
+                    <p class="palestrantes__role">Tech Lead @ StartupX</p>
+                    <p class="palestrantes__topic">"DevOps: Devagar e Sempre"</p>
+                    <div class="palestrantes__social">
+                        <a href="https://twitter.com/donatartaruga" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter de Dona Tartaruga"><i data-feather="twitter"></i></a>
+                        <a href="https://github.com/donatartaruga" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Dona Tartaruga"><i data-feather="github"></i></a>
+                        <a href="https://linkedin.com/in/donatartaruga" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Dona Tartaruga"><i data-feather="linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="palestrantes__card">
+                    <div class="palestrantes__avatar">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=lizard&backgroundColor=transparent" alt="FotoLagarto Ninja" class="palestrantes__avatar-img">
+                    </div>
+                    <h3 class="palestrantes__name">Lagarto Ninja</h3>
+                    <p class="palestrantes__role">Founder @ CodeSwamp</p>
+                    <p class="palestrantes__topic">"Escalando APIs"</p>
+                    <div class="palestrantes__social">
+                        <a href="https://twitter.com/lagartoninja" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter de Lagarto Ninja"><i data-feather="twitter"></i></a>
+                        <a href="https://github.com/lagartoninja" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Lagarto Ninja"><i data-feather="github"></i></a>
+                        <a href="https://linkedin.com/in/lagartoninja" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Lagarto Ninja"><i data-feather="linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="palestrantes__card">
+                    <div class="palestrantes__avatar">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=croc&backgroundColor=transparent" alt="FotoJacaré Dev" class="palestrantes__avatar-img">
+                    </div>
+                    <h3 class="palestrantes__name">Jacaré Dev</h3>
+                    <p class="palestrantes__role">CTO @ PantanoTech</p>
+                    <p class="palestrantes__topic">"Arquitetura de Software"</p>
+                    <div class="palestrantes__social">
+                        <a href="https://twitter.com/jacaredev" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter de Jacaré Dev"><i data-feather="twitter"></i></a>
+                        <a href="https://github.com/jacaredev" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Jacaré Dev"><i data-feather="github"></i></a>
+                        <a href="https://linkedin.com/in/jacaredev" class="palestrantes__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Jacaré Dev"><i data-feather="linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Contato Section -->
+    <section class="formulario" id="programacao">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-title__icon"><i data-feather="mail"></i></span>
+                Formulário de Contato
+            </h2>
+            <!-- ACESSIBILIDADE: Uso de <form> semântico com action e method definidos -->
+            <form class="formulario__form" action="#" method="post">
+                <!-- Input Text -->
+                <div class="formulario__group">
+                    <!-- ACESSIBILIDADE: <label> com atributo "for" associado ao "id" do input
+                         permite que leitores de tela anunciem o rótulo quando o campo recebe foco.
+                         Clicar no label também foca o input (melhora usabilidade).
+                         WCAG 1.3.1, 3.3.2 (Nível A) - Rótulos ou instruções -->
+                    <label for="nome" class="formulario__label">Nome completo</label>
+                    <!-- ACESSIBILIDADE: Atributo "required" indica campo obrigatório.
+                         type="text" correto (não genérico). name permite submissão. -->
+                    <input type="text" id="nome" name="nome" class="formulario__input" placeholder="Digite seu nome" required>
+                </div>
+
+                <!-- Input Number -->
+                <div class="formulario__group">
+                    <label for="idade" class="formulario__label">Idade</label>
+                    <!-- ACESSIBILIDADE: type="number" em vez de type="text" fornece:
+                         - Teclado numérico em dispositivos móveis
+                         - Validação nativa do navegador
+                         - Atributos min/max definem limites válidos
+                         WCAG 1.3.5 (Nível AA) - Identificar o propósito do campo -->
+                    <input type="number" id="idade" name="idade" class="formulario__input" placeholder="Digite sua idade" min="1" max="120" required>
+                </div>
+
+                <!-- Select -->
+                <div class="formulario__group">
+                    <label for="experiencia" class="formulario__label">Nível de experiência</label>
+                    <select id="experiencia" name="experiencia" class="formulario__select" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="iniciante">Iniciante</option>
+                        <option value="intermediario">Intermediário</option>
+                        <option value="avancado">Avançado</option>
+                        <option value="especialista">Especialista</option>
+                    </select>
+                </div>
+
+                <!-- Checkbox Group -->
+                <!-- ACESSIBILIDADE: <fieldset> agrupa controles relacionados e <legend> fornece
+                     título do grupo. Leitores de tela anunciam a legend para cada checkbox.
+                     Em vez de <div> com <div class="label">, usamos elementos semânticos.
+                     WCAG 1.3.1 (Nível A) -->
+                <fieldset class="formulario__fieldset">
+                    <legend class="formulario__legend">Quais tecnologias você domina?</legend>
+                    <div class="formulario__checkbox-group">
+                        <!-- ACESSIBILIDADE: <label> envolvendo o input permite clicar no texto
+                             para marcar o checkbox. IDs únicos, name agrupa os checkboxes,
+                             value identifica cada opção. -->
+                        <label class="formulario__checkbox-item">
+                            <input type="checkbox" id="tech-html" name="tecnologias" value="html" class="formulario__checkbox">
+                            <span class="formulario__checkbox-label">HTML/CSS</span>
+                        </label>
+                        <label class="formulario__checkbox-item">
+                            <input type="checkbox" id="tech-js" name="tecnologias" value="javascript" class="formulario__checkbox">
+                            <span class="formulario__checkbox-label">JavaScript</span>
+                        </label>
+                        <label class="formulario__checkbox-item">
+                            <input type="checkbox" id="tech-react" name="tecnologias" value="react" class="formulario__checkbox">
+                            <span class="formulario__checkbox-label">React</span>
+                        </label>
+                        <label class="formulario__checkbox-item">
+                            <input type="checkbox" id="tech-node" name="tecnologias" value="nodejs" class="formulario__checkbox">
+                            <span class="formulario__checkbox-label">Node.js</span>
+                        </label>
+                        <label class="formulario__checkbox-item">
+                            <input type="checkbox" id="tech-python" name="tecnologias" value="python" class="formulario__checkbox">
+                            <span class="formulario__checkbox-label">Python</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Radio Group -->
+                <fieldset class="formulario__fieldset">
+                    <legend class="formulario__legend">Como ficou sabendo do evento?</legend>
+                    <div class="formulario__radio-group">
+                        <label class="formulario__radio-item">
+                            <input type="radio" id="fonte-redes" name="fonte" value="redes-sociais" class="formulario__radio" required>
+                            <span class="formulario__radio-label">Redes sociais</span>
+                        </label>
+                        <label class="formulario__radio-item">
+                            <input type="radio" id="fonte-amigo" name="fonte" value="indicacao" class="formulario__radio">
+                            <span class="formulario__radio-label">Indicação de amigo</span>
+                        </label>
+                        <label class="formulario__radio-item">
+                            <input type="radio" id="fonte-google" name="fonte" value="google" class="formulario__radio">
+                            <span class="formulario__radio-label">Pesquisa no Google</span>
+                        </label>
+                        <label class="formulario__radio-item">
+                            <input type="radio" id="fonte-email" name="fonte" value="email" class="formulario__radio">
+                            <span class="formulario__radio-label">E-mail marketing</span>
+                        </label>
+                        <label class="formulario__radio-item">
+                            <input type="radio" id="fonte-outro" name="fonte" value="outro" class="formulario__radio">
+                            <span class="formulario__radio-label">Outro</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Textarea -->
+                <div class="formulario__group">
+                    <label for="mensagem" class="formulario__label">Mensagem</label>
+                    <!-- ACESSIBILIDADE: aria-describedby conecta o textarea à dica adicional,
+                         que será lida pelo leitor de tela junto com o label.
+                         WCAG 3.3.2 (Nível A) - Rótulos ou instruções -->
+                    <textarea id="mensagem" name="mensagem" class="formulario__textarea" rows="5" placeholder="Deixe sua mensagem ou dúvida" aria-describedby="mensagem-hint"></textarea>
+                    <span id="mensagem-hint" class="formulario__hint">Opcional: compartilhe suas expectativas para o evento.</span>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="formulario__group">
+                    <!-- ACESSIBILIDADE: <button type="submit"> em vez de <span onclick>:
+                         - Focável e ativável por teclado (Enter/Espaço)
+                         - Semântica correta de botão de envio
+                         - Funciona mesmo sem JavaScript
+                         WCAG 2.1.1 (Nível A) - Teclado -->
+                    <button type="submit" class="formulario__button">
+                        <i data-feather="send"></i>
+                        Enviar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Local Section -->
+    <section class="local" id="local">
+        <div class="container">
+            <h2 class="section-title section-title--light">
+                <span class="section-title__icon"><i data-feather="map-pin"></i></span>
+                Local do Evento
+            </h2>
+            <div class="local__content">
+                <div class="local__info">
+                    <h3 class="local__venue">Centro de Convenções Lagoa Verde</h3>
+                    <p class="local__address">
+                        <i data-feather="navigation"></i>
+                        Av. das Vitórias-Régias, 1234 - São Paulo, SP
+                    </p>
+                    <div class="local__details">
+                        <div class="local__detail">
+                            <i data-feather="wifi"></i>
+                            <span>Wi-Fi gratuito</span>
+                        </div>
+                        <div class="local__detail">
+                            <i data-feather="car"></i>
+                            <span>Estacionamento</span>
+                        </div>
+                        <div class="local__detail">
+                            <i data-feather="accessibility"></i>
+                            <span>Acessibilidade</span>
+                        </div>
+                        <div class="local__detail">
+                            <i data-feather="thermometer"></i>
+                            <span>Ar condicionado</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="local__map">
+                    <div class="local__map-placeholder">
+                        <i data-feather="map"></i>
+                        <span>Mapa do Local</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inscrição Section -->
+    <section class="inscricao" id="inscricao">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="section-title__icon"><i data-feather="edit-3"></i></span>
+                Inscreva-se
+            </h2>
+            <p class="inscricao__subtitle">Garanta sua vaga na Convenção dos Sapos 2025!</p>
+            <div class="inscricao__cards">
+                <div class="inscricao__card">
+                    <h3 class="inscricao__card-title">Individual</h3>
+                    <div class="inscricao__price">
+                        <span class="inscricao__currency">R$</span>
+                        <span class="inscricao__value">149</span>
+                    </div>
+                    <ul class="inscricao__features">
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Acesso a todas as palestras
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Coffee break incluso
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Certificado digital
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Kit do participante
+                        </li>
+                    </ul>
+                    <!-- ACESSIBILIDADE: aria-label fornece contexto completo incluindo preço,
+                         útil quando usuário navega por links fora de contexto.
+                         Texto visível também é descritivo (não "Clique aqui").
+                         WCAG 2.4.4 (Nível A) -->
+                    <a href="https://www.sympla.com.br/convencao-dos-sapos-individual" class="inscricao__button" target="_blank" rel="noopener noreferrer" aria-label="Comprar Ingresso Individual por R$149">Comprar Ingresso Individual</a>
+                </div>
+                <div class="inscricao__card inscricao__card--featured">
+                    <span class="inscricao__card-badge">Mais Popular</span>
+                    <h3 class="inscricao__card-title">VIP Sapo</h3>
+                    <div class="inscricao__price">
+                        <span class="inscricao__currency">R$</span>
+                        <span class="inscricao__value">299</span>
+                    </div>
+                    <ul class="inscricao__features">
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Tudo do Individual
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Acesso aos workshops
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Almoço VIP
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Área exclusiva
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Happy Hour incluso
+                        </li>
+                    </ul>
+                    <a href="https://www.sympla.com.br/convencao-dos-sapos-vip" class="inscricao__button inscricao__button--featured" target="_blank" rel="noopener noreferrer" aria-label="Comprar Ingresso VIP Sapo por R$299">Comprar Ingresso VIP</a>
+                </div>
+                <div class="inscricao__card">
+                    <h3 class="inscricao__card-title">Empresarial</h3>
+                    <div class="inscricao__price">
+                        <span class="inscricao__currency">R$</span>
+                        <span class="inscricao__value">999</span>
+                    </div>
+                    <ul class="inscricao__features">
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            5 ingressos VIP
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Stand de exposição
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Logo no material
+                        </li>
+                        <li class="inscricao__feature">
+                            <i data-feather="check"></i>
+                            Menção nas redes
+                        </li>
+                    </ul>
+                    <a href="https://www.sympla.com.br/convencao-dos-sapos-empresarial" class="inscricao__button" target="_blank" rel="noopener noreferrer" aria-label="Comprar Pacote Empresarial por R$999 com 5 ingressos VIP">Comprar Pacote Empresarial</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <!-- ACESSIBILIDADE: <footer> semântico identifica o rodapé da página.
+         Leitores de tela reconhecem como landmark "contentinfo".
+         WCAG 1.3.1 (Nível A) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__brand">
+                    <span class="footer__logo">
+                        <i data-feather="zap"></i>
+                        Convenção dos Sapos
+                    </span>
+                    <p class="footer__tagline">Saltando juntos para o futuro da tecnologia.</p>
+                </div>
+                <div class="footer__links">
+                    <!-- ACESSIBILIDADE: <h4> mantém hierarquia de headings.
+                         <ul> estrutura lista de links semanticamente. -->
+                    <h4 class="footer__title">Links</h4>
+                    <ul class="footer__list">
+                        <li><a href="#sobre" class="footer__link">Sobre o Evento</a></li>
+                        <li><a href="#palestrantes" class="footer__link">Nossos Palestrantes</a></li>
+                        <li><a href="#programacao" class="footer__link">Formulário de Contato</a></li>
+                        <li><a href="#inscricao" class="footer__link">Inscrição e Ingressos</a></li>
+                    </ul>
+                </div>
+                <div class="footer__contact">
+                    <h4 class="footer__title">Contato</h4>
+                    <ul class="footer__list">
+                        <!-- ACESSIBILIDADE: Links mailto: e tel: permitem ação direta.
+                             Em vez de <span> com texto, usamos <a> com href apropriado.
+                             WCAG 2.4.4 (Nível A) -->
+                        <li class="footer__contact-item">
+                            <i data-feather="mail"></i>
+                            <a href="mailto:contato@convencaodossapos.com.br">contato@convencaodossapos.com.br</a>
+                        </li>
+                        <li class="footer__contact-item">
+                            <i data-feather="phone"></i>
+                            <a href="tel:+5511999999999">(11) 9999-9999</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer__social">
+                    <h4 class="footer__title">Redes Sociais</h4>
+                    <!-- ACESSIBILIDADE: Cada link de rede social possui aria-label descritivo
+                         pois contém apenas ícones. Isso garante que usuários de leitores de tela
+                         saibam o destino do link. WCAG 1.1.1, 2.4.4 -->
+                    <div class="footer__social-links">
+                        <a href="https://twitter.com/convencaosapos" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Twitter da Convenção dos Sapos"><i data-feather="twitter"></i></a>
+                        <a href="https://instagram.com/convencaodossapos" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Convenção dos Sapos"><i data-feather="instagram"></i></a>
+                        <a href="https://linkedin.com/company/convencaodossapos" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Convenção dos Sapos"><i data-feather="linkedin"></i></a>
+                        <a href="https://youtube.com/@convencaodossapos" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube da Convenção dos Sapos"><i data-feather="youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2025 Convenção dos Sapos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('header__menu--open');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.header__menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('header__menu--open');
+            });
+        });
+
+    </script>
+</body>
+</html>
